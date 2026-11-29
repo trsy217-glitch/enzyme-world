@@ -29,8 +29,83 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* ── 제조사 연혁 타임라인 (company.html 전용) ───────────────── */
+.history-timeline { --ht-gutter: 200px; max-width: 1080px; }
 
+.ht-era { display: grid; grid-template-columns: var(--ht-gutter) minmax(0, 1fr); }
 
+.ht-range {
+  display: flex; align-items: baseline; justify-content: flex-end; gap: 7px;
+  margin: 0; padding: 0 30px 0 0;
+  font-family: var(--serif); font-weight: 700; color: var(--primary);
+  font-size: clamp(22px, 2.5vw, 28px); line-height: 1.15; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.ht-range-dash { color: var(--accent); font-size: .72em; font-weight: 600; }
+.ht-range-now { color: var(--accent); letter-spacing: 0; }
+
+.ht-body { position: relative; padding: 0 0 42px 28px; }
+.ht-body::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(180deg, #aacbbe, #dcc9a0);
+}
+.ht-era--now .ht-body::after { background: linear-gradient(180deg, #e0d2ae 0%, rgba(224,210,174,0) 85%); }
+.ht-era--first .ht-body::after { top: 12px; }
+.ht-body::before {
+  content: ""; position: absolute; left: 1px; top: 6px; z-index: 1;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--primary);
+  transform: translateX(-50%);
+}
+.ht-era--first .ht-body::before { background: var(--primary); box-shadow: 0 0 0 4px rgba(0, 41, 32, .09); }
+.ht-era--now .ht-body::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(176, 106, 36, .12); }
+
+.ht-events { display: flex; flex-direction: column; }
+.ht-event {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline;
+  gap: 14px; padding: 12px 16px;
+  border-bottom: 1px dashed #ece7db;
+}
+.ht-event:last-child { border-bottom: 0; }
+.ht-date {
+  font-size: 12.8px; font-weight: 700; letter-spacing: .02em;
+  color: #8a6a2f; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.ht-desc { font-size: 15.2px; color: #38403b; line-height: 1.6; }
+
+.ht-event--key {
+  margin: 7px 0; border: 1px solid #e6d9b6; border-radius: 14px;
+  background: linear-gradient(115deg, #fdfaf2 0%, #f6eeda 100%);
+  box-shadow: inset 3px 0 0 var(--accent), 0 2px 8px rgba(120, 95, 40, .06);
+}
+.ht-event--key .ht-date { color: var(--primary); }
+.ht-event--key .ht-desc { color: var(--primary); font-weight: 700; }
+
+.ht-now {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  padding: 24px 26px; border-radius: 16px;
+  background: linear-gradient(140deg, #eef5f2, #faf6ee);
+  border: 1px solid #d9e6df;
+}
+.ht-now p { margin: 0; }
+.ht-now .small { font-size: 14.8px; line-height: 1.75; color: #3d443f; }
+
+@media (max-width: 860px) {
+  .history-timeline { --ht-gutter: 0px; }
+  .ht-era { grid-template-columns: minmax(0, 1fr); }
+  .ht-range {
+    justify-content: flex-start; padding: 0 0 14px 0;
+    font-size: 23px;
+  }
+  .ht-body { padding-left: 20px; }
+  .ht-body::before { top: 3px; }
+  .ht-event { grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 11px 12px; }
+  .ht-date { font-size: 12px; }
+  .ht-desc { font-size: 14.5px; }
+  .ht-now { padding: 20px 20px; }
+}
+</style>
 
 <script type="application/ld+json">
 {
@@ -275,42 +350,98 @@
     <div class="section-head">
       <span class="eyebrow">History</span>
       <h2 class="h2">제조사 (주)효소세상 연혁</h2>
-      <p class="lead" style="font-size:16px">제조사가 홈페이지에 게시한 연혁입니다. 1988년 효소 개발로 시작해 2012년 (주)효소세상으로 법인전환, 2017년 FED 판매를 시작했습니다.</p>
+      <p class="lead" style="font-size:16px">1988년 효소 개발로 시작해 2012년 (주)효소세상으로 법인전환, 2017년 FED 판매를 시작했습니다.</p>
     </div>
-    <div class="grid grid-2" style="gap:24px;align-items:start">
-      <div class="card pad-lg">
-        <h3 class="h3" style="font-size:18px">1988 ~ 2003</h3>
-        <ul class="spec-list" style="font-size:14px;gap:9px">
-          <li><b>1988. 09</b> 효소 개발 착수</li>
-          <li><b>2000. 12</b> 효소 자연배양 성공, 효소 연구사업부 흡수</li>
-          <li><b>2001. 05</b> 효소 대량생산 성공, 나준미디어㈜로 법인전환</li>
-          <li><b>2003. 07</b> 나준생효소 · 장시원 · 나준효소비누 개발·출시</li>
-        </ul>
+
+    <div class="history-timeline">
+      <div class="ht-era ht-era--first">
+        <h3 class="ht-range"><span>1988</span><span class="ht-range-dash">–</span><span>2003</span></h3>
+        <div class="ht-body">
+          <ul class="ht-events">
+            <li class="ht-event ht-event--key">
+              <span class="ht-date">1988. 09</span>
+              <span class="ht-desc">효소 개발 착수</span>
+            </li>
+            <li class="ht-event">
+              <span class="ht-date">2000. 12</span>
+              <span class="ht-desc">효소 자연배양 성공, 효소 연구사업부 흡수</span>
+            </li>
+            <li class="ht-event">
+              <span class="ht-date">2001. 05</span>
+              <span class="ht-desc">효소 대량생산 성공, 나준미디어㈜로 법인전환</span>
+            </li>
+            <li class="ht-event">
+              <span class="ht-date">2003. 07</span>
+              <span class="ht-desc">나준생효소 · 장시원 · 나준효소비누 개발·출시</span>
+            </li>
+          </ul>
+        </div>
       </div>
-      <div class="card pad-lg">
-        <h3 class="h3" style="font-size:18px">2004 ~ 2011</h3>
-        <ul class="spec-list" style="font-size:14px;gap:9px">
-          <li><b>2004. 01</b> 자이모젠 · 앤자임티 · 대장금 참시원 개발·출시</li>
-          <li><b>2004. 08</b> ㈜엔자임월드로 상호변경, 보령지사(공장) 설립</li>
-          <li><b>2004. 09</b> 식품제조가공업 영업허가 취득(충남 보령시 청소면)</li>
-          <li><b>2004. 12</b> 여주공장 설립</li>
-          <li><b>2005 ~ 2011</b> 제트솔·생기정·효소세제·미용비누 등 개발, 병원·약국·한의원 영업, 해외 수출</li>
-        </ul>
+
+      <div class="ht-era">
+        <h3 class="ht-range"><span>2004</span><span class="ht-range-dash">–</span><span>2011</span></h3>
+        <div class="ht-body">
+          <ul class="ht-events">
+            <li class="ht-event">
+              <span class="ht-date">2004. 01</span>
+              <span class="ht-desc">자이모젠 · 앤자임티 · 대장금 참시원 개발·출시</span>
+            </li>
+            <li class="ht-event">
+              <span class="ht-date">2004. 08</span>
+              <span class="ht-desc">㈜엔자임월드로 상호변경, 보령지사(공장) 설립</span>
+            </li>
+            <li class="ht-event">
+              <span class="ht-date">2004. 09</span>
+              <span class="ht-desc">식품제조가공업 영업허가 취득(충남 보령시 청소면)</span>
+            </li>
+            <li class="ht-event">
+              <span class="ht-date">2004. 12</span>
+              <span class="ht-desc">여주공장 설립</span>
+            </li>
+            <li class="ht-event">
+              <span class="ht-date">2005 ~ 2011</span>
+              <span class="ht-desc">제트솔·생기정·효소세제·미용비누 등 개발, 병원·약국·한의원 영업, 해외 수출</span>
+            </li>
+          </ul>
+        </div>
       </div>
-      <div class="card pad-lg">
-        <h3 class="h3" style="font-size:18px">2012 ~ 2017</h3>
-        <ul class="spec-list" style="font-size:14px;gap:9px">
-          <li><b>2012. 02</b> ㈜효소세상으로 법인전환, 중국 수출 개시</li>
-          <li><b>2012. 03</b> 양평 발효농장 신축</li>
-          <li><b>2014. 03</b> 다이어트 제품(굿라인미) 개발</li>
-          <li><b>2014. 04</b> FED 개발 착수</li>
-          <li><b>2017. 05</b> FED 개발 완료 및 판매 개시</li>
-        </ul>
+
+      <div class="ht-era">
+        <h3 class="ht-range"><span>2012</span><span class="ht-range-dash">–</span><span>2017</span></h3>
+        <div class="ht-body">
+          <ul class="ht-events">
+            <li class="ht-event ht-event--key">
+              <span class="ht-date">2012. 02</span>
+              <span class="ht-desc">㈜효소세상으로 법인전환, 중국 수출 개시</span>
+            </li>
+            <li class="ht-event">
+              <span class="ht-date">2012. 03</span>
+              <span class="ht-desc">양평 발효농장 신축</span>
+            </li>
+            <li class="ht-event">
+              <span class="ht-date">2014. 03</span>
+              <span class="ht-desc">다이어트 제품(굿라인미) 개발</span>
+            </li>
+            <li class="ht-event">
+              <span class="ht-date">2014. 04</span>
+              <span class="ht-desc">FED 개발 착수</span>
+            </li>
+            <li class="ht-event ht-event--key">
+              <span class="ht-date">2017. 05</span>
+              <span class="ht-desc">FED 개발 완료 및 판매 개시</span>
+            </li>
+          </ul>
+        </div>
       </div>
-      <div class="card pad-lg" style="background:linear-gradient(140deg,#eef5f2,#faf6ee);border-color:#d9e6df">
-        <h3 class="h3" style="font-size:18px">지금</h3>
-        <p class="small">효소세상 제품은 1.3fit 클렌즈와 FED 프로그램, 발효식품 9종·천연화장품 2종으로 이어지고 있습니다. 이 사이트의 판매·배송·상담은 유통사 알프스(AL.F.S)가 담당합니다.</p>
-        <a class="btn btn-line btn-sm" href="products.html" style="align-self:flex-start">제품 17종 보기</a>
+
+      <div class="ht-era ht-era--now">
+        <h3 class="ht-range"><span class="ht-range-now">지금</span></h3>
+        <div class="ht-body">
+          <div class="ht-now">
+            <p class="small">효소세상 제품은 1.3fit 클렌즈와 FED 프로그램, 발효식품 9종·천연화장품 2종으로 이어지고 있습니다. 이 사이트의 판매·배송·상담은 유통사 알프스(AL.F.S)가 담당합니다.</p>
+            <a class="btn btn-line btn-sm" href="products.html">제품 17종 보기</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
