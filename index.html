@@ -34,8 +34,7 @@
 
 
 
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "Organization",
  "@id": "https://enzyme-world.vercel.app/#manufacturer",
@@ -79,10 +78,8 @@
    "areaServed": "KR"
   }
  ]
-}
-</script>
-<script type="application/ld+json">
-{
+}</script>
+<script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "WebSite",
  "@id": "https://enzyme-world.vercel.app/#website",
@@ -96,11 +93,9 @@
  "publisher": {
   "@id": "https://enzyme-world.vercel.app/#manufacturer"
  }
-}
-</script>
+}</script>
 
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
@@ -153,11 +148,9 @@
    }
   }
  ]
-}
-</script>
+}</script>
 
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "WebPage",
  "@id": "https://enzyme-world.vercel.app/#webpage",
@@ -180,10 +173,8 @@
   "@type": "ImageObject",
   "url": "https://enzyme-world.vercel.app/assets/images/og-image.jpg"
  }
-}
-</script>
-<script type="application/ld+json">
-{
+}</script>
+<script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "ItemList",
  "name": "효소세상 대표 제품",
@@ -202,7 +193,13 @@
      "@type": "Brand",
      "name": "1.3fit (일쩜삼)"
     },
-    "category": "클렌즈·프로그램",
+    "category": [
+     {
+      "@type": "CategoryCode",
+      "inCodeSet": "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt",
+      "codeValue": "Food, Beverages & Tobacco > Beverages"
+     }
+    ],
     "offers": {
      "@type": "Offer",
      "price": 396000,
@@ -211,91 +208,87 @@
      "url": "https://enzyme-world.vercel.app/products.html#fit30",
      "seller": {
       "@id": "https://enzyme-world.vercel.app/#retailer"
+     },
+     "itemCondition": "https://schema.org/NewCondition",
+     "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+       "@type": "MonetaryAmount",
+       "value": "0",
+       "currency": "KRW"
+      },
+      "shippingDestination": {
+       "@type": "DefinedRegion",
+       "addressCountry": "KR"
+      },
+      "deliveryTime": {
+       "@type": "ShippingDeliveryTime",
+       "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 2,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       },
+       "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 3,
+        "unitCode": "DAY"
+       }
+      }
+     },
+     "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "KR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnShippingFees",
+      "returnShippingFeesAmount": {
+       "@type": "MonetaryAmount",
+       "value": "3000",
+       "currency": "KRW"
+      },
+      "merchantReturnLink": "https://enzyme-world.vercel.app/terms.html"
      }
-    }
+    },
+    "additionalProperty": [
+     {
+      "@type": "PropertyValue",
+      "name": "제품 분류",
+      "value": "클렌즈·프로그램"
+     }
+    ]
    }
   },
   {
    "@type": "ListItem",
    "position": 2,
-   "item": {
-    "@type": "Product",
-    "name": "FED 5일 세트",
-    "sku": "ENZ-FED05",
-    "url": "https://enzyme-world.vercel.app/products.html#fed5",
-    "image": "https://enzyme-world.vercel.app/assets/images/product-fed5.jpg",
-    "description": "미소진 채움·비움·생기·활기로 구성한 FED 5일 프로그램 세트입니다. 판매가는 카카오톡 채널로 문의합니다.",
-    "brand": {
-     "@type": "Brand",
-     "name": "FED 효소해독요법"
-    },
-    "category": "클렌즈·프로그램",
-    "additionalProperty": [
-     {
-      "@type": "PropertyValue",
-      "name": "소비자가",
-      "value": "330,000원"
-     },
-     {
-      "@type": "PropertyValue",
-      "name": "판매가",
-      "value": "카카오톡 채널 문의"
-     }
-    ]
-   }
+   "name": "FED 5일 세트",
+   "url": "https://enzyme-world.vercel.app/products.html#fed5",
+   "image": "https://enzyme-world.vercel.app/assets/images/product-fed5.jpg",
+   "description": "미소진 채움·비움·생기·활기로 구성한 FED 5일 프로그램 세트입니다. 판매가는 카카오톡 채널로 문의합니다."
   },
   {
    "@type": "ListItem",
    "position": 3,
-   "item": {
-    "@type": "Product",
-    "name": "초근효",
-    "sku": "ENZ-CHO750",
-    "url": "https://enzyme-world.vercel.app/products.html#chogeunhyo",
-    "image": "https://enzyme-world.vercel.app/assets/images/product-chogeunhyo.jpg",
-    "description": "산야초를 발효해 만든 발효액 750ml입니다. 판매가는 카카오톡 채널로 문의합니다.",
-    "brand": {
-     "@type": "Brand",
-     "name": "초근효"
-    },
-    "category": "발효식품",
-    "additionalProperty": [
-     {
-      "@type": "PropertyValue",
-      "name": "소비자가",
-      "value": "88,000원"
-     },
-     {
-      "@type": "PropertyValue",
-      "name": "판매가",
-      "value": "카카오톡 채널 문의"
-     }
-    ]
-   }
+   "name": "초근효",
+   "url": "https://enzyme-world.vercel.app/products.html#chogeunhyo",
+   "image": "https://enzyme-world.vercel.app/assets/images/product-chogeunhyo.jpg",
+   "description": "산야초를 발효해 만든 발효액 750ml입니다. 판매가는 카카오톡 채널로 문의합니다."
   },
   {
    "@type": "ListItem",
    "position": 4,
-   "item": {
-    "@type": "Product",
-    "name": "셀케어 파티시아 앰플",
-    "sku": "COS-CELL10",
-    "url": "https://enzyme-world.vercel.app/products.html#selcare",
-    "image": "https://enzyme-world.vercel.app/assets/images/product-selcare.jpg",
-    "description": "25ml 앰플 10병 구성의 천연화장품입니다. 판매가는 카카오톡 채널로 문의합니다.",
-    "brand": {
-     "@type": "Brand",
-     "name": "셀케어 (PASITHEA)"
-    },
-    "category": "천연화장품"
-   }
+   "name": "셀케어 파티시아 앰플",
+   "url": "https://enzyme-world.vercel.app/products.html#selcare",
+   "image": "https://enzyme-world.vercel.app/assets/images/product-selcare.jpg",
+   "description": "25ml 앰플 10병 구성의 천연화장품입니다. 판매가는 카카오톡 채널로 문의합니다."
   }
  ]
-}
-</script>
+}</script>
 
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "Organization",
  "@id": "https://enzyme-world.vercel.app/#retailer",
@@ -355,8 +348,7 @@
   "@type": "Country",
   "name": "대한민국"
  }
-}
-</script>
+}</script>
 </head>
 <body data-page="index">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
